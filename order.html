@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Online – Melt'in Cheese Karachi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="Assests/bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="Assests/Css/style.css" />
+  <link rel="icon" href="Assests/Images/logo melt in cheese.png">
+  <style>
+    .order-hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      padding: 50px 0 35px;
+      color: #fff;
+      text-align: center;
+    }
+    .order-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 1px solid rgba(123, 13, 13, 0.1);
+    }
+    .order-summary {
+      background: var(--light);
+      border-radius: 16px;
+      padding: 24px;
+      border: 2px dashed var(--accent);
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.25rem rgba(123, 13, 13, 0.15);
+    }
+  </style>
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <section class="order-hero">
+    <div class="container">
+      <span class="hero-badge">🛵 Hot & Fresh Express Delivery</span>
+      <h1 class="text-white mt-2">Place Your <span>Order</span></h1>
+      <p style="color: rgba(255,255,255,0.8);">Fast Delivery Across Karachi | Open 6:00 PM – 3:30 AM</p>
+    </div>
+  </section>
+
+  <section class="py-section bg-light-brand">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Order Form -->
+        <div class="col-lg-7">
+          <div class="order-box">
+            <h4 class="mb-4" style="color: var(--primary);"><i class="fa fa-utensils me-2"></i>Select Your Feast</h4>
+            <form id="orderForm" onsubmit="event.preventDefault(); submitOrder();">
+              <div class="mb-3">
+                <label class="form-label fw-bold">Select Item / Deal</label>
+                <select class="form-select" id="itemSelect" onchange="updateSummary()" required>
+                  <option value="" data-price="0">-- Choose your favorite --</option>
+                  <optgroup label="🍔 Gourmet Chicken Burgers">
+                    <option value="Chicken Buddy Burger" data-price="470">Chicken Buddy Burger - PKR 470</option>
+                    <option value="Melt'in Crust Burger" data-price="600">Melt'in Crust Burger - PKR 600</option>
+                    <option value="Double Crust Burger" data-price="730">Double Crust Burger - PKR 730</option>
+                    <option value="Crunchy Cluckers Burger" data-price="650">Crunchy Cluckers - PKR 650</option>
+                  </optgroup>
+                  <optgroup label="🥩 Gourmet Beef Burgers">
+                    <option value="Monster Beef Burger" data-price="700">Monster Beef Burger - PKR 700</option>
+                    <option value="Charcoal Beef Burger" data-price="600">Charcoal Beef Burger - PKR 600</option>
+                    <option value="Pepperoni Beef Burger" data-price="550">Pepperoni Beef Burger - PKR 550</option>
+                  </optgroup>
+                  <optgroup label="🍕 Wood-Fired Style Pizzas">
+                    <option value="Chicken Tikka Pizza (Regular)" data-price="750">Chicken Tikka Pizza - PKR 750</option>
+                    <option value="Creamy Tikka Pizza (Regular)" data-price="850">Creamy Tikka Pizza - PKR 850</option>
+                    <option value="Cheese Lover Pizza (Regular)" data-price="800">Cheese Lover Pizza - PKR 800</option>
+                    <option value="Spicy Italian Pizza (Regular)" data-price="900">Spicy Italian Pizza - PKR 900</option>
+                  </optgroup>
+                  <optgroup label="🍟 Fries & Sides">
+                    <option value="MR Rancho Loaded Fries" data-price="850">MR Rancho Loaded Fries - PKR 850</option>
+                    <option value="Pizza Fries" data-price="650">Pizza Fries - PKR 650</option>
+                    <option value="Honey Chilli Wings (6 Pcs)" data-price="580">Honey Chilli Wings - PKR 580</option>
+                    <option value="Crispy Chicken Wrap" data-price="300">Crispy Chicken Wrap - PKR 300</option>
+                  </optgroup>
+                  <optgroup label="⭐ Value Deals">
+                    <option value="Deal 1: Chicken Buddy + Drink" data-price="470">Deal 1: Chicken Buddy + Drink - PKR 470</option>
+                    <option value="Deal 2: Melt'in Crust + Drink" data-price="650">Deal 2: Melt'in Crust + Drink - PKR 650</option>
+                    <option value="Deal 3: Double Crust + Drink" data-price="730">Deal 3: Double Crust + Drink - PKR 730</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Quantity</label>
+                  <div class="input-group">
+                    <button class="btn btn-outline-secondary" type="button" onclick="changeQty(-1)">-</button>
+                    <input type="number" class="form-control text-center" id="itemQty" value="1" min="1" max="20" onchange="updateSummary()">
+                    <button class="btn btn-outline-secondary" type="button" onclick="changeQty(1)">+</button>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Add Dip / Sauce (Optional)</label>
+                  <select class="form-select" id="dipSelect" onchange="updateSummary()">
+                    <option value="None" data-price="0">None</option>
+                    <option value="Signature Dip" data-price="120">Signature Dip (+PKR 120)</option>
+                    <option value="Honey Chilli Dip" data-price="149">Honey Chilli Dip (+PKR 149)</option>
+                    <option value="Siracha Dip" data-price="120">Siracha Dip (+PKR 120)</option>
+                  </select>
+                </div>
+              </div>
+
+              <h5 class="mt-4 mb-3" style="color: var(--primary);"><i class="fa fa-map-marker-alt me-2"></i>Delivery Information</h5>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Your Name</label>
+                  <input type="text" class="form-control" id="custName" placeholder="e.g. Yahya Siddiqui" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-bold">Phone Number</label>
+                  <input type="tel" class="form-control" id="custPhone" placeholder="03XXXXXXXXX" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-bold">Delivery Address (Karachi)</label>
+                <textarea class="form-control" id="custAddress" rows="2" placeholder="House/Flat No, Street, Area, Karachi" required></textarea>
+              </div>
+              <div class="mb-4">
+                <label class="form-label fw-bold">Special Instructions</label>
+                <input type="text" class="form-control" id="custNotes" placeholder="e.g. Extra spicy, no mayo, please keep sauces separate">
+              </div>
+
+              <button type="submit" class="btn-primary-brand w-100 py-3 text-center" style="font-size: 1.1rem;">
+                <i class="fab fa-whatsapp me-2"></i>Send Order via WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Order Summary & Direct Contacts -->
+        <div class="col-lg-5">
+          <div class="order-summary mb-4">
+            <h4 style="color: var(--primary);"><i class="fa fa-receipt me-2"></i>Order Summary</h4>
+            <hr>
+            <div class="d-flex justify-content-between mb-2">
+              <span id="summaryItemName" class="fw-bold">No item selected</span>
+              <span id="summaryItemPrice">PKR 0</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Quantity:</span>
+              <span id="summaryQty" class="fw-bold">1</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Dip / Add-on:</span>
+              <span id="summaryDip">None</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Delivery Fee (Karachi):</span>
+              <span class="text-success fw-bold">PKR 100</span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between fs-5 fw-bold" style="color: var(--primary-dark);">
+              <span>Grand Total:</span>
+              <span id="grandTotal">PKR 100</span>
+            </div>
+          </div>
+
+          <div class="card p-4 border-0 shadow-sm" style="border-radius: 16px; background: #fff;">
+            <h5 style="color: var(--primary);"><i class="fa fa-phone-alt me-2"></i>Prefer to Call?</h5>
+            <p class="text-muted small mb-3">Our kitchen helpline is active daily 6:00 PM – 3:30 AM.</p>
+            <a href="tel:03341668884" class="btn btn-outline-danger fw-bold py-2 mb-2">
+              <i class="fa fa-phone me-2"></i>Call: 0334-1668884
+            </a>
+            <a href="https://wa.me/923341668884" target="_blank" class="btn btn-success fw-bold py-2">
+              <i class="fab fa-whatsapp me-2"></i>Direct WhatsApp Chat
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+
+  <script src="Assests/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+  <script src="Assests/Js/navbar.js"></script>
+  <script src="Assests/Js/footer.js"></script>
+  <script>
+    function changeQty(delta) {
+      const qtyInput = document.getElementById('itemQty');
+      let val = parseInt(qtyInput.value) || 1;
+      val = Math.max(1, Math.min(20, val + delta));
+      qtyInput.value = val;
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const select = document.getElementById('itemSelect');
+      const selectedOption = select.options[select.selectedIndex];
+      const itemPrice = parseInt(selectedOption.getAttribute('data-price')) || 0;
+      const itemName = selectedOption.value || "No item selected";
+
+      const qty = parseInt(document.getElementById('itemQty').value) || 1;
+
+      const dipSelect = document.getElementById('dipSelect');
+      const dipOption = dipSelect.options[dipSelect.selectedIndex];
+      const dipPrice = parseInt(dipOption.getAttribute('data-price')) || 0;
+      const dipName = dipOption.value;
+
+      document.getElementById('summaryItemName').textContent = itemName;
+      document.getElementById('summaryItemPrice').textContent = `PKR ${itemPrice * qty}`;
+      document.getElementById('summaryQty').textContent = qty;
+      document.getElementById('summaryDip').textContent = dipName !== 'None' ? `${dipName} (+PKR ${dipPrice})` : 'None';
+
+      const delivery = itemPrice > 0 ? 100 : 0;
+      const total = (itemPrice * qty) + (dipPrice * qty) + delivery;
+      document.getElementById('grandTotal').textContent = `PKR ${total}`;
+    }
+
+    function submitOrder() {
+      const select = document.getElementById('itemSelect');
+      if (!select.value) {
+        alert('Please select an item from the menu!');
+        return;
+      }
+      const item = select.value;
+      const qty = document.getElementById('itemQty').value;
+      const dip = document.getElementById('dipSelect').value;
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+      const grandTotal = document.getElementById('grandTotal').textContent;
+
+      const msg = `*NEW ORDER - Melt'in Cheese Website*%0A` +
+        `----------------------------%0A` +
+        `*Customer:* ${name}%0A` +
+        `*Phone:* ${phone}%0A` +
+        `*Address:* ${address}%0A` +
+        `----------------------------%0A` +
+        `*Item:* ${item}%0A` +
+        `*Qty:* ${qty}%0A` +
+        `*Dip:* ${dip}%0A` +
+        (notes ? `*Special Notes:* ${notes}%0A` : '') +
+        `*Total Amount:* ${grandTotal}%0A` +
+        `----------------------------%0A` +
+        `Please confirm my order!`;
+
+      window.open(`https://wa.me/923341668884?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
